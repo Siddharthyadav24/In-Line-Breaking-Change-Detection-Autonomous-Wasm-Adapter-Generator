@@ -107,6 +107,12 @@ cd backend
 
 The local profile defaults to `localhost:5432`, database/user/password `apibridge`. Set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` to override. The existing Flyway V1 and V2 migrations create the project, contract, analysis, finding, artifact, user, adapter-rule, and transformation-event tables. This implementation does not modify or replace those migrations.
 
+## Deploy the backend to Render
+
+Create a Render Blueprint from this repository and Render will use [`render.yaml`](render.yaml) to build the Spring Boot API from [`backend/Dockerfile`](backend/Dockerfile). The app listens on Render's `PORT` environment variable (and defaults to port 8080 locally). The root endpoint is used as the health check.
+
+The default deployment uses the in-memory H2 database, so stored analyses and other data are temporary and can be lost when the service restarts. For persistent data, create a Render PostgreSQL database and configure the service with `SPRING_PROFILES_ACTIVE=local`, `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` using the database's internal connection values.
+
 ## Try it
 
 1. Choose **New Analysis** and run the bundled example (or upload old and new specs).
