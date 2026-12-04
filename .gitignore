@@ -1,4 +1,24 @@
-.venv/
-__pycache__/
-*.pyc
+# Java / Maven
+backend/target/
+**/target/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Local database and environment files
 .env
+.env.*
+!.env.example
+*.sqlite
+*.db
+
+# Workspace-local settings and modernization run artifacts
+.vscode/
+.github/modernize/
+backend/.github/modernize/
+
+# Accidental root npm lockfile; frontend has its own package manifest
+/package-lock.json
